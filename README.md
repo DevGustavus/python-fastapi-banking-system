@@ -7,6 +7,7 @@ Projeto alinhado ao desafio da DIO para construir uma API REST assincrona com:
 - Operacoes bancarias (deposito, saque, transferencia e extrato)
 - SQLite no desenvolvimento
 - PostgreSQL no Render em producao
+- Gerenciamento de dependencias com Poetry (`pyproject.toml` + `poetry.lock`)
 
 ## Estrutura
 
@@ -44,46 +45,68 @@ app/
 
 tests/
 |- unit/
-|- integration/
-|- conftest.py
 
 ## Como rodar local
 
-1. Criar ambiente virtual:
+1. Instalar dependencias com Poetry:
 
 ```bash
-python -m venv .venv
+poetry install --with dev
 ```
 
-2. Ativar no PowerShell:
+2. Criar arquivo `.env`:
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-3. Instalar dependencias:
-
-```bash
-pip install -r requirements.txt
-```
-
-4. Criar arquivo `.env`:
+Nota: o `Makefile` foi removido deste repositório — use `poetry run poe <task>` (poethepoet) para executar os scripts declarados em `pyproject.toml`.
 
 ```powershell
 copy .env.example .env
 ```
 
-5. Iniciar a API:
+3. Iniciar a API:
 
 ```bash
-uvicorn app.main:app --reload
+poetry run uvicorn app.main:app --reload
 ```
 
-6. Abrir documentacao OpenAPI:
+4. Abrir documentacao OpenAPI:
 
 - Swagger: http://127.0.0.1:8000/docs
 - ReDoc: http://127.0.0.1:8000/redoc
 - Saude: http://127.0.0.1:8000/saude
+
+Comandos via Makefile (opcional):
+
+```bash
+make install
+make lock
+make dev
+make test
+make check
+```
+
+Comandos Poetry uteis:
+
+```bash
+poetry check
+poetry run pytest
+poetry run uvicorn app.main:app --reload
+```
+
+Uso com Poe (poethepoet) — scripts tipo `npm run`:
+
+```bash
+# executar task 'dev' (equivalente a 'make dev')
+poetry run poe dev
+
+# executar testes
+poetry run poe test
+
+# validar projeto
+poetry run poe check
+
+# instalar dependências (inclui dev)
+poetry run poe install
+```
 
 ## Endpoints principais (pt-BR)
 
@@ -189,5 +212,5 @@ Producao no Render (PostgreSQL):
 ## Testes
 
 ```bash
-pytest -q
+poetry run pytest
 ```
